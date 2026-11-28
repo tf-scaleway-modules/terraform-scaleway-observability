@@ -32,8 +32,8 @@ Not covered (provider v2.93.0 has no such resource or only an insecure one): Gra
 
 ```hcl
 module "observability" {
-  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-observability.git?ref=v1.0.0"
-
+  source  = "tf-scaleway-modules/observability/scaleway"
+  version = "~> 1.0"
   name = "my-obs"
 
   data_sources = {
@@ -52,8 +52,8 @@ The agent reads its key from the Secret Manager secret `tokens["agent"].secret_n
 
 ```hcl
 module "observability" {
-  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-observability.git?ref=v1.0.0"
-
+  source  = "tf-scaleway-modules/observability/scaleway"
+  version = "~> 1.0"
   name = "my-obs"
 
   data_sources = {
