@@ -115,14 +115,14 @@ See [TESTING.md](TESTING.md): `mise run test` (unit), `mise run test-integration
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.11.0 |
 | <a name="requirement_scaleway"></a> [scaleway](#requirement\_scaleway) | ~> 2.93 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_scaleway"></a> [scaleway](#provider\_scaleway) | ~> 2.93 |
 
 ## Modules
@@ -132,7 +132,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [scaleway_cockpit_alert_manager.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/cockpit_alert_manager) | resource |
 | [scaleway_cockpit_source.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/cockpit_source) | resource |
 | [scaleway_cockpit_token.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/cockpit_token) | resource |
@@ -142,7 +142,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_alert_manager"></a> [alert\_manager](#input\_alert\_manager) | Alert manager of the project and region; `null` (default) does not manage it. `contact_emails` are e-mail contact<br/>points; `preconfigured_alert_ids` enables preconfigured alert rules (see the `scaleway_cockpit_preconfigured_alert`<br/>data source). The alert manager is a singleton of the project: creating it adopts an already enabled one, and setting<br/>this input back to `null` or destroying the module deletes EVERY e-mail contact point of the project and region (not<br/>only those created here) and disables alerting project-wide. Manage it from one configuration only. | <pre>object({<br/>    contact_emails          = optional(list(string), [])<br/>    preconfigured_alert_ids = optional(set(string), [])<br/>  })</pre> | `null` | no |
 | <a name="input_data_sources"></a> [data\_sources](#input\_data\_sources) | Custom Cockpit data sources by key. `type` is `metrics`, `logs` or `traces`; `retention_days` is a whole number of days<br/>from 1 to 1825 (the accepted minimum and maximum per type are set by Scaleway, see `scw cockpit config`); `name`<br/>defaults to `<name>-<key>`. Irreversible edits: lowering `retention_days` drops the data older than the new retention at<br/>once; the name is ignored after creation (`ignore_changes`), also an explicit `name` set later, so a rename needs<br/>`-replace`; a `type` change or `-replace` replaces the source and drops its stored data. | <pre>map(object({<br/>    type           = string<br/>    retention_days = number<br/>    name           = optional(string)<br/>  }))</pre> | `{}` | no |
 | <a name="input_name"></a> [name](#input\_name) | Prefix of every generated name (`<name>-<key>` for data sources and tokens). Lowercase letters, numbers and hyphens, 3 to 63 characters, starting with a letter. | `string` | n/a | yes |
@@ -155,7 +155,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_alert_manager_url"></a> [alert\_manager\_url](#output\_alert\_manager\_url) | URL of the alert manager, null when `alert_manager` is null. |
 | <a name="output_data_sources"></a> [data\_sources](#output\_data\_sources) | Custom data sources by key: `id`, `name`, `type`, `retention_days`, `url` and `push_url` (endpoints, not secrets). |
 | <a name="output_project_id"></a> [project\_id](#output\_project\_id) | The ID of the Scaleway project of the Cockpit resources (the `project_id` input when set, else the provider default project read from a created resource; null when nothing is created). |
