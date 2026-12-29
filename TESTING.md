@@ -60,7 +60,7 @@ Well under EUR 0.05 and 5 to 10 minutes: one log line, one Secret Manager secret
 
 ### Running in CI
 
-The workflow `.github/workflows/integration.yml` needs `SCW_ACCESS_KEY`, `SCW_SECRET_KEY` and `SCW_DEFAULT_PROJECT_ID` (optionally `SCW_ACCESS_KEY_LEAST`, `SCW_SECRET_KEY_LEAST`) as **secrets of the GitHub environment `scaleway-sandbox`**, created by a maintainer. The environment is restricted to the `main` branch and `v*` tags, so a pull request or any other ref never receives the keys, and only the integration job declares it. The workflow never runs on pull requests. Without the secrets it prints `SKIPPED` and succeeds. It runs on release tags, on pushes to `main` that change `*.tf` or `tests/**`, weekly and on manual dispatch, one run at a time (`concurrency: scaleway-sandbox`), with `tofu` and `scw` downloaded and checksum-verified.
+The workflow `.github/workflows/integration.yml` needs `SCW_ACCESS_KEY`, `SCW_SECRET_KEY` and `SCW_DEFAULT_PROJECT_ID` (optionally `SCW_ACCESS_KEY_LEAST`, `SCW_SECRET_KEY_LEAST`) as **secrets of the GitHub environment `scaleway-sandbox`**, created by a maintainer. The environment is restricted to the `main` branch and `v*` tags, so a pull request or any other ref never receives the keys, and only the integration job declares it. The workflow never runs on pull requests. Without the secrets it shows the test job as skipped, with a `SKIPPED` warning. It runs on release tags, on pushes to `main` that change `*.tf` or `tests/**`, weekly and on manual dispatch, one run at a time (`concurrency: scaleway-sandbox`), with `tofu` and `scw` downloaded and checksum-verified.
 
 ### Running locally
 
